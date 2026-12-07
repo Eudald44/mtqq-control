@@ -295,7 +295,7 @@ body.space-personal .area-menu.elements-area{display:none!important}body.space-e
    <div><label>TIPO</label><select id="personalTipo" onchange="personalFormTipo()"><option value="tarea">Tarea / recordatorio</option><option value="evento">Cita / evento</option><option value="nota">Nota</option><option value="movimiento">Ingreso / gasto</option></select></div>
    <div><label>CATEGORÍA</label><select id="personalCategoria"><option>Personal</option><option>Salud</option><option>Trámites</option><option>Trabajo</option><option>Familia y amigos</option><option>Casa y coche</option><option>Finanzas</option><option>Otros</option></select></div>
    <div class="form-full"><label>TÍTULO</label><input id="personalTitulo" maxlength="180" placeholder="¿Qué necesitas recordar?"></div>
-   <div id="personalFechaWrap"><label id="personalFechaLabel">FECHA</label><input id="personalFecha" type="date"></div>
+   <div class="form-full" id="taskScheduleWrap"><label class="mtqq-reminder-label"><input type="checkbox" id="taskSchedule" onchange="personalFormTipo()"> Añadir al calendario</label><label class="mtqq-reminder-label" id="taskReminderWrap"><input type="checkbox" id="taskReminder" checked> Avisar 2 horas antes</label></div><div id="personalFechaWrap"><label id="personalFechaLabel">FECHA</label><input id="personalFecha" type="date"></div>
    <div id="personalHoraWrap"><label id="personalHoraLabel">HORA (opcional)</label><input id="personalHora" type="time"></div>
    <div id="personalPrioridadWrap"><label>PRIORIDAD</label><select id="personalPrioridad"><option value="normal">Normal</option><option value="importante">Importante</option><option value="urgente">Urgente</option></select></div>
    <div id="personalEstadoWrap"><label>ESTADO</label><select id="personalEstado"><option value="pendiente">Pendiente</option><option value="en_proceso">En proceso</option><option value="esperando">Esperando respuesta</option><option value="completado">Completado</option></select></div>
@@ -311,11 +311,11 @@ body.space-personal .area-menu.elements-area{display:none!important}body.space-e
 <div class="modal" id="personalEventModal"><div class="modal-content"><div class="modal-header"><h2>Evento del calendario</h2><div class="close" onclick="cerrarModal('personalEventModal')">×</div></div>
 <input type="hidden" id="peId"><div class="form-grid">
 <div class="form-full"><label>TÍTULO</label><input id="peTitulo" placeholder="Ej: Visita médica"></div>
-<div><label>FECHA</label><input id="peFecha" type="date"></div><div><label>HORA</label><select id="peHora"><option value="">Sin hora</option><option value="00:00">00h00</option><option value="00:15">00h15</option><option value="00:30">00h30</option><option value="00:45">00h45</option><option value="01:00">01h00</option><option value="01:15">01h15</option><option value="01:30">01h30</option><option value="01:45">01h45</option><option value="02:00">02h00</option><option value="02:15">02h15</option><option value="02:30">02h30</option><option value="02:45">02h45</option><option value="03:00">03h00</option><option value="03:15">03h15</option><option value="03:30">03h30</option><option value="03:45">03h45</option><option value="04:00">04h00</option><option value="04:15">04h15</option><option value="04:30">04h30</option><option value="04:45">04h45</option><option value="05:00">05h00</option><option value="05:15">05h15</option><option value="05:30">05h30</option><option value="05:45">05h45</option><option value="06:00">06h00</option><option value="06:15">06h15</option><option value="06:30">06h30</option><option value="06:45">06h45</option><option value="07:00">07h00</option><option value="07:15">07h15</option><option value="07:30">07h30</option><option value="07:45">07h45</option><option value="08:00">08h00</option><option value="08:15">08h15</option><option value="08:30">08h30</option><option value="08:45">08h45</option><option value="09:00">09h00</option><option value="09:15">09h15</option><option value="09:30">09h30</option><option value="09:45">09h45</option><option value="10:00">10h00</option><option value="10:15">10h15</option><option value="10:30">10h30</option><option value="10:45">10h45</option><option value="11:00">11h00</option><option value="11:15">11h15</option><option value="11:30">11h30</option><option value="11:45">11h45</option><option value="12:00">12h00</option><option value="12:15">12h15</option><option value="12:30">12h30</option><option value="12:45">12h45</option><option value="13:00">13h00</option><option value="13:15">13h15</option><option value="13:30">13h30</option><option value="13:45">13h45</option><option value="14:00">14h00</option><option value="14:15">14h15</option><option value="14:30">14h30</option><option value="14:45">14h45</option><option value="15:00">15h00</option><option value="15:15">15h15</option><option value="15:30">15h30</option><option value="15:45">15h45</option><option value="16:00">16h00</option><option value="16:15">16h15</option><option value="16:30">16h30</option><option value="16:45">16h45</option><option value="17:00">17h00</option><option value="17:15">17h15</option><option value="17:30">17h30</option><option value="17:45">17h45</option><option value="18:00">18h00</option><option value="18:15">18h15</option><option value="18:30">18h30</option><option value="18:45">18h45</option><option value="19:00">19h00</option><option value="19:15">19h15</option><option value="19:30">19h30</option><option value="19:45">19h45</option><option value="20:00">20h00</option><option value="20:15">20h15</option><option value="20:30">20h30</option><option value="20:45">20h45</option><option value="21:00">21h00</option><option value="21:15">21h15</option><option value="21:30">21h30</option><option value="21:45">21h45</option><option value="22:00">22h00</option><option value="22:15">22h15</option><option value="22:30">22h30</option><option value="22:45">22h45</option><option value="23:00">23h00</option><option value="23:15">23h15</option><option value="23:30">23h30</option><option value="23:45">23h45</option></select></div>
+<div><label>FECHA</label><input id="peFecha" type="date"></div><div><label>HORA</label><input id="peHora" type="time" step="60"></div>
 <div><label>CATEGORÍA</label><select id="peCategoria" onchange="peCategoriaCambio()"><option>Salud</option><option>Amigos</option><option>Terapias</option><option>Familia</option><option>Trabajo</option><option>Ocio</option><option>Otros</option></select></div>
 <div><label>COLOR</label><input id="peColor" type="color" value="#c6a15b" style="height:42px;padding:4px"></div>
 <div class="form-full"><label>DESCRIPCIÓN</label><textarea id="peDescripcion"></textarea></div></div>
-<div class="form-full"><label class="mtqq-reminder-label"><input id="peAvisar" type="checkbox" checked> Activar notificaciones <span>24 h antes y 2 h antes</span></label><div class="personal-meta">Los avisos funcionan mientras la aplicación está abierta. Con la app cerrada necesitaremos notificaciones push.</div></div><div id="peError" style="color:var(--red);font-size:12px"></div><div class="form-actions"><button class="btn" onclick="cerrarModal('personalEventModal')">Cancelar</button><button class="btn btn-primary" id="peGuardar" onclick="guardarEventoCompartido()">Guardar evento</button></div></div></div>
+<div class="form-full"><label class="mtqq-reminder-label"><input id="peAvisar" type="checkbox" checked> Activar notificaciones <span>2 h antes</span></label><div class="personal-meta">Activa las notificaciones del dispositivo en Mi día. El envío en segundo plano requiere configurar el servidor.</div></div><div id="peError" style="color:var(--red);font-size:12px"></div><div class="form-actions"><button class="btn" onclick="cerrarModal('personalEventModal')">Cancelar</button><button class="btn btn-primary" id="peGuardar" onclick="guardarEventoCompartido()">Guardar evento</button></div></div></div>
 
 <!-- MODAL DETALLE -->
 <div class="modal" id="detailModal">
@@ -324,6 +324,7 @@ body.space-personal .area-menu.elements-area{display:none!important}body.space-e
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 
 <script>
 
@@ -1690,6 +1691,7 @@ function renderATCForm(data={}){
  else if(tipo==="conversacion")html=`<div class="form-grid"><div><label>TELÉFONO</label><input id="atcTelefono" value="${escaparHTML(d.telefono||"")}" placeholder="6XX XXX XXX"></div><div><label>ESTADO</label><select id="atcEstado"><option value="abierta" ${d.estado==="abierta"?"selected":""}>Conversación abierta</option><option value="esperando_cliente" ${d.estado==="esperando_cliente"?"selected":""}>Esperando cliente</option><option value="esperando_interna" ${d.estado==="esperando_interna"?"selected":""}>Esperando respuesta interna</option><option value="reserva" ${d.estado==="reserva"?"selected":""}>Reserva conseguida</option><option value="no_reserva" ${d.estado==="no_reserva"?"selected":""}>No reserva</option></select></div><div><label>LOCAL (si se sabe)</label><select id="atcLocal" onchange="actualizarSalasATC()"><option value="">Sin definir</option>${atcLocalOptions(d.local||"")}</select></div><div><label>SALA (si se sabe)</label><select id="atcSala"><option value="">Sin definir</option></select></div><div class="form-full"><label>RESUMEN / POR DÓNDE VA LA CONVERSACIÓN</label><textarea id="atcResumen">${escaparHTML(d.resumen||"")}</textarea></div><div class="form-full"><label>DUDA / PREGUNTA PARA SUPERIORES</label><textarea id="atcDuda" placeholder="Déjalo vacío si no hay ninguna duda">${escaparHTML(d.duda||"")}</textarea></div></div>`;
  else html=`<div class="form-grid"><div><label>FECHA</label><input id="atcFecha" type="date" value="${escaparHTML(d.fecha||hoyISO())}"></div><div><label>LOCAL</label><select id="atcLocal" onchange="actualizarSalasATC()">${atcLocalOptions(d.local||"Barcelona")}</select></div><div><label>SALA</label><select id="atcSala"></select></div><div><label>COMPENSACIÓN</label><select id="atcCompensacion"><option value="ninguna">Ninguna</option><option value="descuento" ${d.compensacion==="descuento"?"selected":""}>Descuento</option><option value="devolucion" ${d.compensacion==="devolucion"?"selected":""}>Devolución</option><option value="bono" ${d.compensacion==="bono"?"selected":""}>Bono</option><option value="sesion_gratis" ${d.compensacion==="sesion_gratis"?"selected":""}>Sesión gratuita</option><option value="otro" ${d.compensacion==="otro"?"selected":""}>Otro</option></select></div><div class="form-full"><label>QUÉ HA PASADO</label><textarea id="atcQuePaso">${escaparHTML(d.quePaso||"")}</textarea></div><div class="form-full"><label>CÓMO SE HA SOLUCIONADO</label><textarea id="atcSolucion">${escaparHTML(d.solucion||"")}</textarea></div><div class="form-full"><label>DETALLE DE COMPENSACIÓN / RESULTADO</label><textarea id="atcDetalle">${escaparHTML(d.detalle||"")}</textarea></div></div>`;
  document.getElementById("atcDynamicForm").innerHTML=html;
+ if(tipo==="ultima_hora")document.getElementById("atcDynamicForm").insertAdjacentHTML("beforeend",`<div class="form-grid"><div><label>TELÉFONO CLIENTE</label><input type="tel" id="atcTelefonoUH" value="${escaparHTML(d.telefono||'')}"></div><div><label>MOTIVO DE PÉRDIDA (OPCIONAL)</label><input id="atcMotivoUH" value="${escaparHTML(d.motivo||'')}"></div></div>`);
  const l=document.getElementById("atcLocal")?.value;if(document.getElementById("atcSala")){
   const desired=d.sala||"";let opts=(l?atcSalaOptions(l,desired):"");if(tipo==="conversacion")opts='<option value="">Sin definir</option>'+opts;document.getElementById("atcSala").innerHTML=opts;
  }
@@ -1700,7 +1702,7 @@ async function guardarATC(){
  const tipo=document.getElementById("atcTipo").value;const editId=document.getElementById("atcEditId").value;
  let d={},titulo="",local=document.getElementById("atcLocal")?.value||"",sala=document.getElementById("atcSala")?.value||"",estadoDB="resuelto",fecha="";
  if(tipo==="ultima_hora"){
-  d={local,sala,gm:document.getElementById("atcGM").value.trim(),estado:document.getElementById("atcEstado").value,fecha:document.getElementById("atcFecha").value};fecha=d.fecha;titulo=`Última hora · ${sala||local} · ${d.estado==="confirmada"?"Confirmada":"Perdida"}`;
+  d={local,sala,telefono:document.getElementById('atcTelefonoUH').value.trim(),motivo:document.getElementById('atcMotivoUH').value.trim(),gm:document.getElementById("atcGM").value.trim(),estado:document.getElementById("atcEstado").value,fecha:document.getElementById("atcFecha").value};fecha=d.fecha;titulo=`Última hora · ${sala||local} · ${d.estado==="confirmada"?"Confirmada":"Perdida"}`;
  }else if(tipo==="cancelada_aplazada"){
   d={movimiento:document.getElementById("atcMovimiento").value,local,sala,fecha:document.getElementById("atcFecha").value,gestion:document.getElementById("atcGestion").value,motivo:document.getElementById("atcMotivo").value.trim()};fecha=d.fecha;titulo=`Sesión ${d.movimiento} · ${sala||local}`;
  }else if(tipo==="conversacion"){
@@ -1910,7 +1912,7 @@ async function guardarPersonal(){
  estado:tipo==="tarea"?document.getElementById("personalEstado").value:"pendiente",
  importe:tipo==="movimiento"?Number(importe):null,
  movimiento_tipo:tipo==="movimiento"?document.getElementById("personalMovimientoTipo").value:null,
- actualizado_en:new Date().toISOString()};
+ ...(tipo==="tarea"?{recordatorio_activo:document.getElementById("taskSchedule").checked&&document.getElementById("taskReminder").checked}:{}), actualizado_en:new Date().toISOString()};
  const btn=document.getElementById("personalGuardarBtn");btn.disabled=true;
  try{
   const {error}=id?await supabaseMTQQ.from("personal_items").update(row).eq("id",id).eq("user_id",usuarioActual.id):
@@ -2120,7 +2122,7 @@ const mtqqSafeColor=x=>/^#[0-9a-f]{6}$/i.test(x||'')?x:'#c6a15b';
 function mtqqEventoColor(x){return mtqqSafeColor(x.color||mtqqEventoColores[x.categoria]);}
 function mtqqCalendarioVista(){
  const hoy=personalDia(),year=personalMes.getFullYear(),month=personalMes.getMonth(),start=(new Date(year,month,1).getDay()+6)%7,days=new Date(year,month+1,0).getDate();
- const evs=personalItems.filter(x=>x.tipo==='evento');
+ const evs=personalItems.filter(x=>x.tipo==='evento'||(x.tipo==='tarea'&&x.fecha&&x.estado!=='completado'));
  const nombre=personalMes.toLocaleDateString('es-ES',{month:'long',year:'numeric'});
  const cab=personalCabecera('Calendario','Pulsa un día para añadir una cita; los colores distinguen tus categorías');
  const dias=['L','M','X','J','V','S','D'].map(x=>`<div style="text-align:center;color:var(--muted);font-size:11px">${x}</div>`).join('');
@@ -2199,7 +2201,7 @@ const mtqqGuardarPersonalOriginal=guardarPersonal;
 guardarPersonal=async function(){
  const tipo=document.getElementById('personalTipo').value;
  if(tipo==='movimiento'&&!document.getElementById('personalTitulo').value.trim())document.getElementById('personalTitulo').value=document.getElementById('personalMovimientoTipo').value==='gasto'?'Gasto':'Ingreso';
- if(tipo==='tarea'&&(!document.getElementById('personalFecha').value||!document.getElementById('personalHora').value)){
+ if(tipo==='tarea'&&document.getElementById('taskSchedule').checked&&(!document.getElementById('personalFecha').value||!document.getElementById('personalHora').value)){
   document.getElementById('personalFormError').textContent='Para programar el aviso indica día y hora.';return;
  }
  await mtqqGuardarPersonalOriginal();
@@ -2238,7 +2240,7 @@ function mtqqComprobarAvisos(){
   }
  }
 }
-setInterval(mtqqComprobarAvisos,15000);
+
 const mtqqGuardarConPermiso=guardarPersonal;
 guardarPersonal=async function(){
  const tipo=document.getElementById('personalTipo').value;
@@ -2293,7 +2295,7 @@ function mtqqComprobarAvisosEventos(){
   }
  }
 }
-setInterval(mtqqComprobarAvisosEventos,15000);
+
 const mtqqGuardarEventoV3=guardarEventoCompartido;
 guardarEventoCompartido=async function(){
  const activar=document.getElementById('peAvisar').checked;
@@ -2305,6 +2307,24 @@ guardarEventoCompartido=async function(){
  }
  await mtqqGuardarEventoV3();
 };
+
+
+/* V4 */
+const v4Form=personalFormTipo;
+personalFormTipo=function(){v4Form();const task=document.getElementById('personalTipo').value==='tarea',scheduled=document.getElementById('taskSchedule').checked;document.getElementById('taskScheduleWrap').style.display=task?'block':'none';if(task){for(const id of ['personalFechaWrap','personalHoraWrap','taskReminderWrap'])document.getElementById(id).style.display=scheduled?'block':'none';document.getElementById('personalFechaLabel').textContent='FECHA';document.getElementById('personalHoraLabel').textContent='HORA';}};
+const v4Open=abrirPersonalModal;
+abrirPersonalModal=function(tipo=null,id=null,fecha=null){const x=personalItems.find(y=>y.id===id);document.getElementById('taskSchedule').checked=!!(x?.fecha||fecha);document.getElementById('taskReminder').checked=x?!!x.recordatorio_activo:true;v4Open(tipo,id,fecha);personalFormTipo();};
+const v4Save=guardarPersonal;
+guardarPersonal=async function(){if(document.getElementById('personalTipo').value==='tarea'&&!document.getElementById('taskSchedule').checked){document.getElementById('personalFecha').value='';document.getElementById('personalHora').value='';}await v4Save();};
+const v4Day=personalSeleccionarDia;
+personalSeleccionarDia=function(d){v4Day(d);const c=document.getElementById('personalDiaDetalle');if(c)c.insertAdjacentHTML('beforeend',`<div class="panel-header"><h2>Tareas programadas</h2><button class="btn btn-small" onclick="abrirPersonalModal('tarea',null,'${d}')">+ Tarea</button></div>${personalLista(personalItems.filter(x=>x.tipo==='tarea'&&x.fecha===d))}`);};
+const v4Render=renderPersonal;
+renderPersonal=function(){if(personalVista!=='inicio'){v4Render();return;}const today=personalDia(),tasks=personalItems.filter(x=>x.tipo==='tarea'&&x.estado!=='completado'),events=personalItems.filter(x=>x.tipo==='evento'),sort=(a,b)=>((a.fecha||'')+(a.hora||'')).localeCompare((b.fecha||'')+(b.hora||''));const panel=(title,items)=>`<div class="panel"><div class="panel-header"><h2>${title}</h2></div>${personalLista(items.sort(sort))}</div>`;document.getElementById('mainContent').innerHTML=personalCabecera('Mi día','Pendientes y calendario')+`<div class="panel"><button class="btn" onclick="mtqqEnablePush()">Activar notificaciones</button> <button class="btn" onclick="mtqqTestPush()">Probar notificación local</button><p id="pushStatus" class="personal-meta">El envío remoto requiere configuración de Supabase.</p></div>`+panel('Programadas para hoy',[...tasks,...events].filter(x=>x.fecha===today))+panel('Pendientes sin fecha',tasks.filter(x=>!x.fecha))+panel('Atrasadas',tasks.filter(x=>x.fecha&&x.fecha<today))+panel('Próximas programadas',[...tasks,...events].filter(x=>x.fecha>today));};
+const v4ATC=mostrarATCUltimaHora;
+mostrarATCUltimaHora=function(){v4ATC();document.getElementById('mainContent').insertAdjacentHTML('afterbegin',`<div class="panel"><h2>Informe mensual ATC</h2><div class="header-actions"><input type="month" id="atcReportMonth" value="${hoyISO().slice(0,7)}"><button class="btn btn-primary" onclick="mtqqExportATC()">Descargar Excel</button></div></div>`);};
+function mtqqExportATC(){if(!window.XLSX){alert('No se pudo cargar Excel');return;}const month=document.getElementById('atcReportMonth').value;if(!month)return;const order=['Esplugues','Sabadell','Terrassa','Barcelona'];const records=atcRegistros('ultima_hora').map(parseATC).filter(x=>(x.fecha||'').startsWith(month)).sort((a,b)=>order.indexOf(a.local)-order.indexOf(b.local)||(a.fecha||'').localeCompare(b.fecha||''));const counts=a=>{const c=a.filter(x=>x.estado==='confirmada').length,p=a.filter(x=>x.estado==='perdida').length;return [a.length,c,p,a.length?c/a.length:0]};const summary=[['Local','Solicitudes','Cogidas','No cogidas','Éxito']],workers=[['Local','Trabajador / GM','Solicitudes','Cogidas','No cogidas','Éxito']],detail=[['Local','Fecha','Sala','GM','Estado','Motivo opcional']];for(const l of order){const a=records.filter(x=>x.local===l);summary.push([l,...counts(a)]);for(const gm of [...new Set(a.map(x=>x.gm||'Sin asignar'))].sort())workers.push([l,gm,...counts(a.filter(x=>(x.gm||'Sin asignar')===gm))]);for(const x of a)detail.push([l,x.fecha,x.sala,x.gm,x.estado,x.motivo||'']);}summary.push(['TOTAL',...counts(records)]);const wb=XLSX.utils.book_new();for(const [name,rows,pct] of [['Resumen',summary,4],['Trabajadores',workers,5],['Registro',detail,-1]]){const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=rows[0].map((x,i)=>({wch:i===0?18:Math.max(18,x.length+3)}));ws['!autofilter']={ref:ws['!ref']};if(pct>=0)for(let i=1;i<rows.length;i++){const c=ws[XLSX.utils.encode_cell({r:i,c:pct})];if(c)c.z='0.0%';}XLSX.utils.book_append_sheet(wb,ws,name);}XLSX.writeFile(wb,`ATC_${month}.xlsx`);}
+async function mtqqEnablePush(){try{if(!('serviceWorker' in navigator)||!('PushManager' in window))throw Error('Instala la app en pantalla de inicio y usa un navegador compatible.');const perm=await Notification.requestPermission();if(perm!=='granted')throw Error('Permiso no concedido');await navigator.serviceWorker.register('./sw.js');const reg=await navigator.serviceWorker.ready;const {data,error}=await supabaseMTQQ.functions.invoke('mtqq-push',{body:{action:'key'}});if(error||!data?.publicKey)throw Error('Servidor push pendiente de configurar');const key=Uint8Array.from(atob(data.publicKey.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(data.publicKey.length/4)*4,'=')),c=>c.charCodeAt(0));const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});const result=await supabaseMTQQ.functions.invoke('mtqq-push',{body:{action:'subscribe',subscription:sub.toJSON()}});if(result.error)throw result.error;document.getElementById('pushStatus').textContent='Dispositivo registrado para avisos remotos.';}catch(e){alert(e.message);}}
+async function mtqqTestPush(){try{if(await Notification.requestPermission()!=='granted')throw Error('Permiso no concedido');await navigator.serviceWorker.register('./sw.js');const reg=await navigator.serviceWorker.ready;await reg.showNotification('MTQQ Control',{body:'Notificación local de prueba'});}catch(e){alert(e.message);}}
 
 /* INICIO */
 iniciarMTQQ();
