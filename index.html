@@ -2325,42 +2325,35 @@ mostrarATCUltimaHora=function(){v4ATC();document.getElementById('mainContent').i
 function mtqqExportATC(){
  if(!window.XLSX){alert('No se pudo cargar Excel');return;}
  const month=document.getElementById('atcReportMonth').value;if(!month)return;
- const order=['Esplugues','Sabadell','Terrassa','Barcelona'];
- const records=atcRegistros('ultima_hora').map(parseATC).filter(x=>(x.fecha||'').startsWith(month)).sort((a,b)=>(a.fecha||'').localeCompare(b.fecha||''));
- const unknown=records.filter(x=>!order.includes(x.local));if(unknown.length){alert('Hay registros con un local no reconocido. Revisa los datos antes de exportar.');return;}
- const counts=a=>{const c=a.filter(x=>x.estado==='confirmada').length,p=a.filter(x=>x.estado==='perdida').length;return [a.length,c,p,a.length?c/a.length:0]};
- const wb=XLSX.utils.book_new();
- function add(name,rows,pct,widths){
- const n=widths.length, local=name.split(' ')[0], section=name.slice(local.length+1);
- const data=[[`ELEMENTS | ${local.toUpperCase()}`],[`ATC · ${section} · ${month}`],[],...rows];
- const ws=XLSX.utils.aoa_to_sheet(data);
- ws['!ref']=XLSX.utils.encode_range({s:{r:0,c:0},e:{r:data.length-1,c:n-1}});
- ws['!cols']=widths.map(wch=>({wch}));
- ws['!merges']=[0,1].map(r=>({s:{r,c:0},e:{r,c:n-1}}));
- ws['!rows']=data.map((row,r)=>({hpt:r===0?32:r===1?24:r===2?10:r===3?30:Math.max(23,...row.map((v,c)=>Math.ceil(String(v??'').length/Math.max(8,widths[c]-3))*15+8))}));
- if(rows.length>1)ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:3,c:0},e:{r:data.length-1,c:n-1}})};
- const fill=rgb=>({patternType:'solid',fgColor:{rgb}});
- for(let r=0;r<data.length;r++)for(let c=0;c<n;c++){
- const addr=XLSX.utils.encode_cell({r,c});const cell=ws[addr]||(ws[addr]={t:'s',v:''});
- const header=r===3, banner=r<2, total=r>3&&data[r][0]==='TOTAL';
- const status=section==='Registro'&&r>3&&c===3;
- const good=status&&cell.v==='Conseguida',bad=status&&cell.v==='Perdida';
- cell.s={font:{name:'Arial',sz:r===0?18:r===1?11:11,bold:banner||header||total||status,color:{rgb:banner||header?'FFFFFF':good?'166534':bad?'991B1B':'24364B'}},fill:fill(r===0?'20354C':r===1?'38536D':header?'20354C':total?'DCE8F2':good?'DCFCE7':bad?'FEE2E2':r%2===0&&r>3?'F1F5F9':'FFFFFF'),alignment:{vertical:'center',horizontal:banner||c===0||section==='Registro'?'left':'center',wrapText:true}};
- if(r>3&&c===pct&&cell.t==='n')cell.z='0.0%';
+ const records=atcRegistros('ultima_hora').map(parseATC).filter(x=>(x.fecha||'').startsWith(month)).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+ const order=[...new Set([...Object.keys(salasATC),...records.map(x=>x.local||'Sin local')])];
+ const data=[], kinds=[], merges=[], heights=[];
+ const widths=[15,32,25,20,27,22,55];
+ function row(values,kind,height=24,merge=false){const r=data.length;data.push(values);kinds.push(kind);heights.push({hpt:height});if(merge)merges.push({s:{r,c:0},e:{r,c:6}});}
+ row(['ELEMENTS | ATENCIÓN AL CLIENTE'],'title',34,true);
+ row([`Sesiones de última hora · ${month.slice(5)}/${month.slice(0,4)} · ${records.length} registros`],'subtitle',26,true);
+ for(const local of order){
+  const list=records.filter(x=>(x.local||'Sin local')===local);
+  row([], 'space',12);
+  row([local.toUpperCase()],'local',30,true);
+  row(['Fecha','Sala','Tipo de sesión','Estado','Game Master','Teléfono cliente','Motivo de pérdida'],'header',30);
+  if(!list.length)row(['Sin registros este mes'],'empty',24,true);
+  list.forEach((x,i)=>{
+   const date=/^\d{4}-\d{2}-\d{2}$/.test(x.fecha)?(Date.parse(x.fecha+'T00:00:00Z')-Date.UTC(1899,11,30))/86400000:x.fecha;
+   const values=[date,x.sala||'','Última hora',x.estado==='confirmada'?'Confirmada':x.estado==='perdida'?'Perdida':x.estado||'',x.gm||'',String(x.telefono||''),x.motivo||''];
+   row(values,i%2?'odd':'even',Math.max(24,...values.map((v,c)=>Math.ceil(String(v??'').length/Math.max(8,widths[c]-3))*15+8)));
+  });
+  const confirmed=list.filter(x=>x.estado==='confirmada').length,lost=list.filter(x=>x.estado==='perdida').length;
+  row([`Total: ${list.length}  |  Confirmadas: ${confirmed}  |  Perdidas: ${lost}`],'total',25,true);
  }
- XLSX.utils.book_append_sheet(wb,ws,name);
+ const ws=XLSX.utils.aoa_to_sheet(data);ws['!ref']=XLSX.utils.encode_range({s:{r:0,c:0},e:{r:data.length-1,c:6}});ws['!cols']=widths.map(wch=>({wch}));ws['!rows']=heights;ws['!merges']=merges;
+ for(let r=0;r<data.length;r++)for(let c=0;c<7;c++){
+  const addr=XLSX.utils.encode_cell({r,c}),cell=ws[addr]||(ws[addr]={t:'s',v:''}),k=kinds[r],detail=k==='odd'||k==='even',good=detail&&c===3&&cell.v==='Confirmada',bad=detail&&c===3&&cell.v==='Perdida',dark=['title','subtitle','local','header'].includes(k);
+  const bg=k==='title'||k==='local'?'20354C':k==='subtitle'||k==='header'?'38536D':k==='total'?'DCE8F2':good?'DCFCE7':bad?'FEE2E2':k==='odd'?'F1F5F9':'FFFFFF';
+  cell.s={font:{name:'Arial',sz:k==='title'?18:k==='local'?14:11,bold:dark||k==='total'||good||bad,color:{rgb:dark?'FFFFFF':good?'166534':bad?'991B1B':'24364B'}},fill:{patternType:'solid',fgColor:{rgb:bg}},alignment:{vertical:'center',horizontal:detail&&(c===0||c===3)?'center':'left',wrapText:true}};
+  if(detail&&c===0&&cell.t==='n')cell.z='dd/mm/yyyy';
  }
-
- for(const l of order){const a=records.filter(x=>x.local===l);
- const summary=[['Sala','Solicitudes','Cogidas','No cogidas','Éxito'],[ 'TOTAL',...counts(a) ]];
- for(const sala of [...new Set([...(salasATC[l]||[]),...a.map(x=>x.sala||'Sin asignar')])])summary.push([sala,...counts(a.filter(x=>(x.sala||'Sin asignar')===sala))]);
- const workers=[['Trabajador / GM','Solicitudes','Cogidas','No cogidas','Éxito']];
- for(const gm of [...new Set(a.map(x=>x.gm||'Sin asignar'))].sort())workers.push([gm,...counts(a.filter(x=>(x.gm||'Sin asignar')===gm))]);
- const detail=[['Fecha','Sala','GM','Estado','Motivo opcional']];
- for(const x of a)detail.push([x.fecha,x.sala||'',x.gm||'',x.estado==='confirmada'?'Conseguida':x.estado==='perdida'?'Perdida':x.estado||'',x.motivo||'']);
- add(l+' Resumen',summary,4,[30,16,16,16,14]);add(l+' Trabajadores',workers,4,[30,16,16,16,14]);add(l+' Registro',detail,-1,[15,30,25,18,55]);
- }
- XLSX.writeFile(wb,`ATC_${month}.xlsx`,{cellStyles:true});
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'ATC '+month);XLSX.writeFile(wb,`ATC_${month}.xlsx`,{cellStyles:true});
 }
 async function mtqqEnablePush(){try{if(!('serviceWorker' in navigator)||!('PushManager' in window))throw Error('Instala la app en pantalla de inicio y usa un navegador compatible.');const perm=await Notification.requestPermission();if(perm!=='granted')throw Error('Permiso no concedido');await navigator.serviceWorker.register('./sw.js');const reg=await navigator.serviceWorker.ready;const {data,error}=await supabaseMTQQ.functions.invoke('mtqq-push',{body:{action:'key'}});if(error||!data?.publicKey)throw Error('Servidor push pendiente de configurar');const key=Uint8Array.from(atob(data.publicKey.trim().replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(data.publicKey.trim().length/4)*4,'=')),c=>c.charCodeAt(0));const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});const result=await supabaseMTQQ.functions.invoke('mtqq-push',{body:{action:'subscribe',subscription:sub.toJSON()}});if(result.error)throw result.error;document.getElementById('pushStatus').textContent='Dispositivo registrado para avisos remotos.';}catch(e){alert(e.message);}}
 async function mtqqTestPush(){try{if(await Notification.requestPermission()!=='granted')throw Error('Permiso no concedido');await navigator.serviceWorker.register('./sw.js');const reg=await navigator.serviceWorker.ready;await reg.showNotification('MTQQ Control',{body:'Notificación local de prueba'});}catch(e){alert(e.message);}}
