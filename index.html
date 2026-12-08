@@ -63,6 +63,7 @@ body.space-personal .area-menu.elements-area{display:none!important}body.space-e
 .mtqq-summary-line{display:flex;align-items:center;gap:12px;margin:10px 0}.mtqq-summary-line .bar{height:8px;border-radius:5px;background:#b18b4c;min-width:2px}.mtqq-summary-line .name{width:145px;font-size:12px}.mtqq-summary-line .amount{margin-left:auto;font-size:12px}
 @media(max-width:760px){.mtqq-cal-wrap{padding:10px}.mtqq-cal-wrap .personal-calendar{gap:3px}.mtqq-cal-wrap .personal-date{min-height:66px;padding:5px}.mtqq-cal-wrap .personal-date small{font-size:9px}}
 </style>
+<style>body.role-atc .space-switcher,body.role-atc .sidebar .area-menu:not(:has(#toggleATC)){display:none!important}</style>
 </head>
 
 <body>
@@ -2367,6 +2368,38 @@ async function mtqqScan(){try{const {error}=await supabaseMTQQ.functions.invoke(
 const v5Task=guardarPersonal;guardarPersonal=async function(){await v5Task();if(document.getElementById('personalModal').style.display==='none')void mtqqScan();};
 const v5Event=guardarEventoCompartido;guardarEventoCompartido=async function(){await v5Event();if(document.getElementById('personalEventModal').style.display==='none')void mtqqScan();};
 mtqqComprobarAvisos=function(){};mtqqComprobarAvisosEventos=function(){};
+/* V9: acceso ATC */
+const v9IsATC=()=>perfilActual?.rol==='atc';
+const v9Activate=activarSesion;
+activarSesion=async function(user){
+ document.body.classList.remove('role-atc');
+ usuarioActual=user; perfilActual=await cargarPerfil();
+ if(!v9IsATC())return v9Activate(user);
+ if(!perfilActual.activo){await cerrarSesion();return mostrarLogin('Perfil inactivo.');}
+ tareas=[]; personalItems=[]; compraItems=[]; peEventos=[];
+ if(canalTareas){await supabaseMTQQ.removeChannel(canalTareas);canalTareas=null;}
+ espacioActual='elements';document.body.classList.remove('space-personal');document.body.classList.add('space-elements','role-atc');
+ mostrarAplicacion();mostrarATCPanel();
+ await cargarTareasSupabase();
+ canalTareas=supabaseMTQQ.channel('mtqq-tareas').on('postgres_changes',{event:'*',schema:'public',table:'tareas'},async()=>{if(!sincronizando)await cargarTareasSupabase();}).subscribe();
+};
+const v9Load=cargarTareasSupabase;
+cargarTareasSupabase=async function(){
+ if(!v9IsATC())return v9Load();
+ sincronizando=true;
+ try{const {data,error}=await supabaseMTQQ.from('tareas').select('*').eq('origen','atc').order('creada',{ascending:true});
+ if(error)throw error;tareas=(data||[]).map(desdeSupabase);renderVistaActual();}
+ catch(e){tareas=[];mostrarATCPanel();alert('No se pudo cargar ATC: '+e.message);}
+ finally{sincronizando=false;}
+};
+const v9Area=abrirArea;abrirArea=function(area){if(v9IsATC()&&area!=='atc')return;v9Area(area);if(v9IsATC()){const b=document.getElementById('contextAdd');b.textContent='+ Añadir ATC';b.onclick=()=>abrirATC();}};
+const v9Personal=mostrarPersonal;mostrarPersonal=function(...a){if(!v9IsATC())return v9Personal(...a);};
+const v9Space=cambiarEspacio;cambiarEspacio=function(...a){if(!v9IsATC())return v9Space(...a);};
+const v9Module=mostrarModulo;mostrarModulo=function(k){if(!v9IsATC()||['atcProtocolos','atcSalas'].includes(k))return v9Module(k);};
+const v9Dashboard=mostrarDashboard;mostrarDashboard=function(...a){if(v9IsATC())return mostrarATCPanel();return v9Dashboard(...a);};
+const v9New=abrirNuevaTarea;abrirNuevaTarea=function(...a){if(v9IsATC())return abrirATC();return v9New(...a);};
+const v9Logout=cerrarSesion;cerrarSesion=async function(){await v9Logout();document.body.classList.remove('role-atc');};
+
 /* INICIO */
 iniciarMTQQ();
 
